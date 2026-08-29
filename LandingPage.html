@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sagar Click Agency - Without Investment Work</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100vh;
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #05070b;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* Ambient Background Lights */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        .orb-1 {
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: #f5a623;
+        }
+
+        .orb-2 {
+            bottom: -50px;
+            right: -50px;
+            width: 220px;
+            height: 220px;
+            background: #ff5252;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+            background-size: 20px 20px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Ticker Bar */
+        .ticker-bar {
+            width: 100%;
+            background: rgba(13, 17, 23, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 4px 0;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #8b949e;
+            font-weight: 500;
+        }
+
+        .ticker-item span.val {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .ticker-item .positive { color: #00e676; }
+        .ticker-item .negative { color: #ff5252; }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            padding: 8px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            z-index: 1;
+        }
+
+        /* Brand Icon */
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #1f1a10, #0a0805);
+            border: 1px solid rgba(245, 166, 35, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5a623;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 12px rgba(245, 166, 35, 0.2);
+            flex-shrink: 0;
+        }
+
+        .brand-sub {
+            font-size: 0.62rem;
+            letter-spacing: 2px;
+            color: #d1d5db;
+            text-transform: uppercase;
+            font-weight: 700;
+            background: rgba(255,255,255,0.05);
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-top: 2px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.4; }
+        }
+
+        /* Hero Headline */
+        .hero-heading {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.25;
+        }
+
+        .hero-heading span.highlight {
+            background: linear-gradient(90deg, #f5a623, #ffdd80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* CTA Button */
+        .cta-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b00 0%, #f5a623 100%);
+            border: none;
+            border-radius: 14px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 18px rgba(245, 166, 35, 0.35);
+        }
+
+        .cta-btn .btn-icon-wrapper {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .sub-cta-text {
+            text-align: center;
+            font-size: 0.68rem;
+            color: #9ca3af;
+            line-height: 1.3;
+        }
+
+        /* In-Line Progress Bar */
+        .inline-progress-wrapper {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
+            color: #d1d5db;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .progress-info span#timer {
+            color: #f5a623;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b00, #f5a623, #00e676);
+            border-radius: 8px;
+            transition: width 0.1s linear;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px 10px;
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .feature-icon-box {
+            width: 24px;
+            height: 24px;
+            background: rgba(245, 166, 35, 0.15);
+            border: 1px solid rgba(245, 166, 35, 0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5a623;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .feature-card h4 {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .feature-card p {
+            font-size: 0.62rem;
+            color: #9ca3af;
+            line-height: 1.2;
+        }
+
+        /* Stats Card */
+        .stats-card {
+            width: 100%;
+            background: linear-gradient(145deg, rgba(18, 24, 38, 0.8), rgba(10, 14, 22, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 6px;
+        }
+
+        .stat-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-item .stat-num {
+            font-size: 1.1rem;
+            font-weight: 900;
+            background: linear-gradient(180deg, #fff 0%, #f5a623 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.58rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .stat-divider-line {
+            width: 16px;
+            height: 2px;
+            background: #10b981;
+            margin-top: 3px;
+            border-radius: 2px;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            text-align: center;
+            font-size: 0.58rem;
+            color: #6b7280;
+            line-height: 1.3;
+            padding: 0 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-grid"></div>
+
+    <div class="ticker-bar">
+        <div class="ticker-item">
+            BANKNIFTY <span class="val">52,104.05</span> <span class="negative">-0.32%</span>
+        </div>
+        <div class="ticker-item">
+            GOLD <span class="val">72,480</span> <span class="positive">+0.54%</span>
+        </div>
+    </div>
+
+    <main class="container">
+        
+        <div style="display:flex; flex-direction:column; align-items:center;">
+            <div class="brand-icon">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <p class="brand-sub">Without Investment Work</p>
+        </div>
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            CHANNEL ACTIVE NOW
+        </div>
+
+        <h2 class="hero-heading">
+            Start earning <span class="highlight">without<br>any investment</span> — JOIN NOW
+        </h2>
+
+        <a href="https://telegram.me/SagarOffiicial18?text=Yes%20I%20am%20interested" id="telegram-link" target="_blank" class="cta-btn">
+            <div class="btn-icon-wrapper">
+                <i class="fa-brands fa-telegram"></i>
+            </div>
+            <span>JOIN TELEGRAM CHANNEL</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <div class="sub-cta-text">
+            Simple daily tasks, zero cost to join. No hidden charges.
+        </div>
+
+        <div class="inline-progress-wrapper">
+            <div class="progress-info">
+                <span>Redirecting to Telegram...</span>
+                <span><span id="timer">7</span>s</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon-box"><i class="fa-solid fa-coins"></i></div>
+                    <h4>Without Investment</h4>
+                </div>
+                <p>Zero Investment Required</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon-box"><i class="fa-solid fa-check"></i></div>
+                    <h4>Daily Task</h4>
+                </div>
+                <p>Complete Simple Tasks</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon-box"><i class="fa-solid fa-bolt"></i></div>
+                    <h4>Instant Setup</h4>
+                </div>
+                <p>Quick & Easy Process</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4>Verified Channel</h4>
+                </div>
+                <p>Trusted & Safe Community</p>
+            </div>
+        </div>
+
+        <div class="stats-card">
+            <div class="stat-item">
+                <span class="stat-num">5K+</span>
+                <span class="stat-label">MEMBERS</span>
+                <div class="stat-divider-line"></div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">FREE</span>
+                <div class="stat-divider-line"></div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">24/7</span>
+                <span class="stat-label">UPDATES</span>
+                <div class="stat-divider-line"></div>
+            </div>
+        </div>
+
+        <p class="disclaimer">
+            Joining the channel is free. Results and earnings from any task can vary and are not guaranteed.
+        </p>
+
+    </main>
+
+    <script>
+        const targetUrl = "https://telegram.me/SagarOffiicial18?text=Yes%20I%20am%20interested";
+        const duration = 7;
+        const progressBar = document.getElementById('progress-fill');
+        const timerDisplay = document.getElementById('timer');
+        
+        let startTime = null;
+
+        function updateProgress(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsedTime = (timestamp - startTime) / 1000;
+            const progress = Math.min((elapsedTime / duration) * 100, 100);
+            
+            progressBar.style.width = progress + '%';
+            
+            const remainingTime = Math.max(Math.ceil(duration - elapsedTime), 0);
+            timerDisplay.textContent = remainingTime;
+
+            if (elapsedTime < duration) {
+                requestAnimationFrame(updateProgress);
+            } else {
+                window.location.href = targetUrl;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            requestAnimationFrame(updateProgress);
+        });
+    </script>
+</body>
+</html>
